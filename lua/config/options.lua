@@ -66,3 +66,7 @@ vim.filetype.add({
 vim.g.no_ruby_maps = 1
 vim.g.no_python_maps = 1
 vim.g.no_rust_maps = 1
+
+for _, provider in ipairs({ "node", "perl", "python3", "ruby" }) do
+  vim.g["loaded_" .. provider .. "_provider"] = 0
+end
