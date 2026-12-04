@@ -1,5 +1,7 @@
 -- Native inline completion with copilot-language-server (config from nvim-lspconfig,
 -- sign in with :LspCopilotSignIn). Accepted with <Tab>, see plugin/completion.lua.
+local last_message
+
 vim.lsp.config("copilot", {
   handlers = {
     didChangeStatus = function(err, res)
@@ -9,9 +11,13 @@ vim.lsp.config("copilot", {
       -- Shown in the statusline (lua/config/statusline.lua).
       vim.g.copilot_status = res.kind ~= "Normal" and "error" or res.busy and "pending" or "ok"
       vim.cmd.redrawstatus()
-      if res.status == "Error" then
-        vim.notify("Please use `:LspCopilotSignIn` to sign in to Copilot", vim.log.levels.ERROR)
+      local level = ({ Error = vim.log.levels.ERROR, Warning = vim.log.levels.WARN })[res.kind]
+      local message = level and "Copilot: " .. (res.message or res.kind)
+      -- The server repeats its status on every busy change.
+      if message and message ~= last_message then
+        vim.notify(message, level)
       end
+      last_message = message
     end,
   },
 })
