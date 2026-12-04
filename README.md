@@ -50,6 +50,7 @@ with `<leader>sk`.
 | ----------------------------- | ----------------------------------------- |
 | `<leader><space>`             | Find files                                |
 | `<leader>/`                   | Search text                               |
+| `<leader>e` / `<leader>E`     | Explorer in the project root / cwd        |
 | `<leader>o` / `<leader>O`     | Open oil in the cwd / project root        |
 | `<leader>gg`                  | Lazygit                                   |
 | `<C-/>`                       | Terminal                                  |

@@ -70,6 +70,12 @@ map("n", "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, "LS
 map("n", "<leader>cl", function() Snacks.picker.lsp_config() end, "Lsp Info")
 map("n", "<leader>cR", function() Snacks.rename.rename_file() end, "Rename File")
 
+-- Explorer
+map("n", "<leader>fe", function() Snacks.explorer({ cwd = root.get() }) end, "Explorer (Root Dir)")
+map("n", "<leader>fE", function() Snacks.explorer() end, "Explorer (cwd)")
+vim.keymap.set("n", "<leader>e", "<leader>fe", { desc = "Explorer (Root Dir)", remap = true })
+vim.keymap.set("n", "<leader>E", "<leader>fE", { desc = "Explorer (cwd)", remap = true })
+
 -- Git
 map("n", "<leader>gg", function() Snacks.lazygit({ cwd = root.git() }) end, "Lazygit (Root Dir)")
 map("n", "<leader>gG", function() Snacks.lazygit() end, "Lazygit (cwd)")

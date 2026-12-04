@@ -1,10 +1,12 @@
--- Picker, lazygit, terminal, indent guides and on-demand helpers (toggle, bufdelete,
+-- Picker, explorer, lazygit, terminal, indent guides and on-demand helpers (toggle, bufdelete,
 -- gitbrowse, rename). Notifier, input, words, bigfile etc. are replaced natively.
 -- Indent guides: 'listchars' cannot draw through blank lines or highlight the scope.
 -- Set up from init.lua so the Snacks global exists for every plugin/*.lua file.
 vim.g.snacks_animate = false
 
 require("snacks").setup({
+  -- Oil keeps handling directory buffers (`nvim .`, `:e dir/`).
+  explorer = { replace_netrw = false },
   indent = { enabled = true },
   picker = {
     enabled = true,
