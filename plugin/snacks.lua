@@ -13,7 +13,7 @@ end
 -- stylua: ignore start
 
 -- Pickers (LazyVim layout)
-map("n", "<leader><space>", pick("files"), "Find Files (Root Dir)")
+map("n", "<leader><space>", function() Snacks.picker.smart({ filter = { cwd = true } }) end, "Smart (cwd)")
 map("n", "<leader>,", function() Snacks.picker.buffers() end, "Buffers")
 map("n", "<leader>/", pick("grep"), "Grep (Root Dir)")
 map("n", "<leader>:", function() Snacks.picker.command_history() end, "Command History")
@@ -113,3 +113,32 @@ Snacks.toggle({
     vim.cmd.redrawstatus()
   end,
 }):map("<leader>ua")
+
+-- stylua: ignore end
+
+-- Open the smart (cwd) picker when nvim starts with no file and no stdin.
+vim.api.nvim_create_autocmd("StdinReadPre", {
+  once = true,
+  callback = function()
+    vim.g.read_from_stdin = true
+  end,
+})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  group = vim.api.nvim_create_augroup("user_snacks_start", { clear = true }),
+  nested = true,
+  callback = function()
+    if vim.fn.argc() > 0 or vim.g.read_from_stdin then
+      return
+    end
+    local buf = vim.api.nvim_get_current_buf()
+    if
+      vim.api.nvim_buf_get_name(buf) ~= ""
+      or vim.api.nvim_buf_line_count(buf) > 1
+      or #vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] > 0
+    then
+      return
+    end
+    Snacks.picker.smart({ filter = { cwd = true } })
+  end,
+})
