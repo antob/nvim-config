@@ -92,6 +92,10 @@ local function overrides(C)
     WinSeparator = p.separator,
     VertSplit = p.separator,
 
+    -- quicker.nvim (quickfix window)
+    QuickFixBar = { fg = C.surface0, bg = C.base },
+    QuickFixLineNr = { fg = C.overlay1, bg = C.base },
+
     LspInlayHint = { fg = C.surface1, bg = U.darken(C.surface1, 0.095, C.base) },
     ModeMsg = { fg = C.peach },
     FoldColumn = { bg = C.base },
