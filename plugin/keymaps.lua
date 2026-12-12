@@ -114,6 +114,7 @@ map("n", "[w", diagnostic_goto(-1, "WARN"), { desc = "Prev Warning" })
 
 -- LSP (gr* are native, grr/gri/grt open snacks pickers, see plugin/snacks.lua)
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Goto Declaration" })
+map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
 map("n", "<leader>cA", function()
   vim.lsp.buf.code_action({ context = { only = { "source" }, diagnostics = {} } })
 end, { desc = "Source Action" })
