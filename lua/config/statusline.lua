@@ -82,7 +82,7 @@ local function setup_highlights()
     return
   end
   local C = palettes.get_palette()
-  c_bg = require("catppuccin").options.transparent_background and "NONE" or C.mantle
+  c_bg = C.base
   local theme = {
     normal = { C.blue, C.mantle },
     insert = { C.green, C.base },
@@ -96,6 +96,7 @@ local function setup_highlights()
     vim.api.nvim_set_hl(0, "StlB_" .. name, { bg = C.surface0, fg = colors[1] })
   end
   vim.api.nvim_set_hl(0, "StlC", { bg = c_bg, fg = C.text })
+  vim.api.nvim_set_hl(0, "MsgArea", { bg = C.base, fg = C.text })
 end
 
 -- A group with the fg (and bold) of `src` on the section c background.

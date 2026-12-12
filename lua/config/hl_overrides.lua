@@ -4,7 +4,7 @@ local function palette(C)
   return {
     state = { error = C.red, warning = C.yellow, info = C.sky, hint = C.teal },
     float = { bg = C.base, borderBg = C.base, borderFg = C.blue },
-    separator = { bg = C.base, fg = C.mantle },
+    separator = { bg = C.base, fg = C.base },
     U = U,
   }
 end
