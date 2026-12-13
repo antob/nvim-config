@@ -19,6 +19,7 @@ local prettier_fts = {
   "yaml",
 }
 
+---@type table<string, string[]|fun(bufnr: integer): string[]>
 local formatters_by_ft = {
   lua = { "stylua" },
   sh = { "shfmt" },
@@ -40,6 +41,7 @@ for _, ft in ipairs(prettier_fts) do
   formatters_by_ft[ft] = { "prettier" }
 end
 for _, ft in ipairs({ "markdown", "markdown.mdx" }) do
+  ---@diagnostic disable-next-line: param-type-mismatch
   vim.list_extend(formatters_by_ft[ft], { "markdownlint-cli2", "markdown-toc" })
 end
 
@@ -56,6 +58,7 @@ conform.setup({
             return true
           end
         end
+        return false
       end,
     },
     -- Only fix when markdownlint reported something.

@@ -33,7 +33,7 @@ opt.ruler = false
 opt.scrolloff = 4
 opt.sidescrolloff = 8
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
-opt.shortmess:append({ W = true, I = true, c = true })
+opt.shortmess:append("WIc")
 opt.showmode = false
 opt.signcolumn = "yes"
 opt.smartindent = true

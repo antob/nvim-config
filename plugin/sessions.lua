@@ -21,6 +21,7 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
       return
     end
     local has_files = vim.iter(vim.api.nvim_list_bufs()):any(function(b)
+      ---@diagnostic disable-next-line: param-type-mismatch
       return vim.bo[b].buflisted and vim.bo[b].buftype == "" and vim.api.nvim_buf_get_name(b) ~= ""
     end)
     if not has_files then

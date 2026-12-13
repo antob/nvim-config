@@ -20,7 +20,9 @@ return {
       end
     end
 
-    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua or {}, {
+    local current = client.config.settings.Lua or {}
+    ---@cast current table
+    client.config.settings.Lua = vim.tbl_deep_extend("force", current, {
       runtime = { version = "LuaJIT", path = { "lua/?.lua", "lua/?/init.lua" } },
       workspace = { library = library },
     })
@@ -32,6 +34,7 @@ return {
         ignoreDir = { ".devenv", ".direnv" },
       },
       codeLens = { enable = true },
+      diagnostics = { disable = { "assign-type-mismatch" }, globals = { "Snacks", "MiniIcons" } },
       completion = { callSnippet = "Replace" },
       doc = { privateName = { "^_" } },
       hint = {
