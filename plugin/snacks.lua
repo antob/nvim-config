@@ -130,6 +130,7 @@ vim.api.nvim_create_autocmd("StdinReadPre", {
   end,
 })
 
+-- Open the smart picker if the start buffer is still empty.
 vim.api.nvim_create_autocmd("VimEnter", {
   group = vim.api.nvim_create_augroup("user_snacks_start", { clear = true }),
   nested = true,

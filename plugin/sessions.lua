@@ -14,6 +14,7 @@ local function load(path)
   end
 end
 
+-- Save the current cwd's session on exit, if file buffers are open.
 vim.api.nvim_create_autocmd("VimLeavePre", {
   group = vim.api.nvim_create_augroup("user_sessions", { clear = true }),
   callback = function()

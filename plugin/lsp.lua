@@ -28,6 +28,7 @@ vim.lsp.enable({
 
 local group = vim.api.nvim_create_augroup("user_lsp", { clear = true })
 
+-- Set up per-server features on attach, or detach the server in big files.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = group,
   callback = function(ev)
@@ -59,6 +60,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if client:supports_method("textDocument/documentHighlight", buf) then
       local hl_group = vim.api.nvim_create_augroup("user_lsp_highlight_" .. buf, { clear = true })
+      -- Highlight other references to the symbol under the cursor.
       vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
         group = hl_group,
         buffer = buf,
@@ -73,6 +75,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+-- Clear reference highlights once no server that supports them is left on the buffer.
 vim.api.nvim_create_autocmd("LspDetach", {
   group = group,
   callback = function(ev)

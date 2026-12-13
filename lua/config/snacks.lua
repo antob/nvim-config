@@ -14,6 +14,7 @@ require("snacks").setup({
     actions = {
       -- Grep inside the selected files, or all files in the filtered list.
       grep_selected = function(picker)
+        ---@diagnostic disable-next-line: undefined-field
         local opts = { hidden = picker.opts.hidden, ignored = picker.opts.ignored }
         if #picker:selected() == 0 and picker.input.filter:is_empty() then
           -- No filter: grep the whole cwd instead of passing every file to rg.

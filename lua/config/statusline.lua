@@ -272,7 +272,9 @@ setup_highlights()
 vim.o.statusline = "%!v:lua.require'config.statusline'.render()"
 
 local group = vim.api.nvim_create_augroup("user_statusline", { clear = true })
+-- Rebuild the statusline highlight groups after a colorscheme change.
 vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = setup_highlights })
+-- Redraw the statusline when mode, diagnostics or LSP state changes.
 vim.api.nvim_create_autocmd(
   { "ModeChanged", "DiagnosticChanged", "Progress", "LspProgress", "LspAttach", "LspDetach" },
   {

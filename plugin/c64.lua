@@ -22,6 +22,7 @@ local function setup()
   })
 end
 
+-- Set up KickAssembler highlights and LSP on the first kickass buffer.
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("user_c64", { clear = true }),
   pattern = "kickass",

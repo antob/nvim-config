@@ -2,6 +2,7 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("user_" .. name, { clear = true })
 end
 
+-- Briefly highlight yanked text.
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
@@ -9,6 +10,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
+-- Equalize splits in every tab after the terminal is resized.
 vim.api.nvim_create_autocmd("VimResized", {
   group = augroup("resize_splits"),
   callback = function()
@@ -18,6 +20,7 @@ vim.api.nvim_create_autocmd("VimResized", {
   end,
 })
 
+-- Restore the cursor to the last position when reopening a file.
 vim.api.nvim_create_autocmd("BufReadPost", {
   group = augroup("last_loc"),
   callback = function(event)
@@ -33,6 +36,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
+-- Close help, quickfix and similar buffers with q.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
   pattern = { "checkhealth", "gitsigns-blame", "help", "qf" },
@@ -47,6 +51,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Keep man pages out of the buffer list.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("man_unlisted"),
   pattern = "man",
@@ -55,6 +60,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Wrap long lines in prose and commit message buffers.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("wrap_text"),
   pattern = { "text", "plaintex", "typst", "gitcommit", "markdown" },
@@ -63,6 +69,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Show quotes in JSON, which conceallevel would otherwise hide.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("json_conceal"),
   pattern = { "json", "jsonc", "json5" },
@@ -71,6 +78,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Create missing parent directories when saving a file.
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = augroup("auto_create_dir"),
   callback = function(event)

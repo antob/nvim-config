@@ -14,6 +14,7 @@ lint.linters["markdownlint-cli2"].prepend_args = {
 }
 
 local timer = assert(vim.uv.new_timer())
+-- Run the linters shortly after saving, reading or leaving insert mode.
 vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
   group = vim.api.nvim_create_augroup("user_lint", { clear = true }),
   callback = function()
