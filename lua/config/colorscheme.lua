@@ -6,7 +6,7 @@ end
 
 catppuccin.setup({
   transparent_background = true,
-  float = { transparent = true },
+  float = { transparent = true, solid = false },
   color_overrides = {
     all = {
       dark_purple = "#c7a0dc",
