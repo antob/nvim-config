@@ -8,6 +8,7 @@ lint.linters_by_ft = {
   plsql = { "sqlfluff" },
 }
 
+---@diagnostic disable-next-line: inject-field
 lint.linters["markdownlint-cli2"].prepend_args = {
   "--config",
   vim.fn.stdpath("config") .. "/.markdownlint-cli2.yaml",

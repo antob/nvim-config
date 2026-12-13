@@ -40,9 +40,11 @@ local objects = {
 }
 for key, obj in pairs(objects) do
   vim.keymap.set({ "x", "o" }, "a" .. key, function()
+    ---@diagnostic disable-next-line: param-type-mismatch
     select.select_textobject(obj[1], "textobjects")
   end, { desc = "Around " .. obj[3] })
   vim.keymap.set({ "x", "o" }, "i" .. key, function()
+    ---@diagnostic disable-next-line: param-type-mismatch
     select.select_textobject(obj[2], "textobjects")
   end, { desc = "Inside " .. obj[3] })
 end
