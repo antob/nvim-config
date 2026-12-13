@@ -56,16 +56,6 @@ map({ "i", "n", "s" }, "<esc>", function()
       return ""
     end
   end
-  if vim.fn.mode() == "i" then
-    local blink = require("blink.cmp")
-    if blink.is_visible() or blink.is_signature_visible() then
-      vim.schedule(function()
-        blink.hide()
-        blink.hide_signature()
-      end)
-      return ""
-    end
-  end
   vim.cmd("noh")
   if vim.snippet.active() then vim.snippet.stop() end
   return "<esc>"
