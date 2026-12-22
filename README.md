@@ -14,7 +14,8 @@ and keeps a keymap layout close to LazyVim's.
   - `rust-analyzer`
   - For C64 work: `kickass`, `kickass_ls` and `x64`
 - Optional: `just`, for the `<leader>j` keys
-- Optional: `chromium`, for the markdown preview (`<leader>mo`). The window
+- Optional: `chromium`, for the markdown preview (`<leader>mo`). Each buffer
+  gets its own preview window. The window
   class is `chrome-peek.localhost__-Default`.
 
 The Nix side is the `neovim` aspect in `nixos-config` (`modules/editors/neovim.nix`). It
