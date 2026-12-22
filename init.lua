@@ -24,7 +24,7 @@ vim.pack.add({
   gh("mfussenegger/nvim-lint"),
   gh("lewis6991/gitsigns.nvim"),
   gh("stevearc/quicker.nvim"),
-  gh("MeanderingProgrammer/render-markdown.nvim"),
+  gh("OXY2DEV/markview.nvim"),
   gh("b0o/SchemaStore.nvim"),
   gh("Saecki/crates.nvim"),
   gh("antob/c64.nvim"),

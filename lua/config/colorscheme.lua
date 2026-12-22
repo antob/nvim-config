@@ -19,7 +19,7 @@ catppuccin.setup({
     blink_cmp = true,
     gitsigns = true,
     mini = { enabled = true },
-    render_markdown = true,
+    markview = true,
     snacks = { enabled = true },
   },
 })

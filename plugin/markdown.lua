@@ -1,14 +1,26 @@
-local render = require("render-markdown")
+local presets = require("markview.presets")
 
-render.setup({
-  code = { sign = false, width = "block", right_pad = 1 },
-  heading = { sign = false, icons = {} },
-  checkbox = { enabled = false },
-  latex = { enabled = false },
+-- Marker colors and signs, but keep the `#` characters (style "simple" instead of "icon").
+local headings = vim.deepcopy(presets.headings.marker)
+for level = 1, 6 do
+  headings["heading_" .. level].style = "simple"
+end
+
+require("markview").setup({
+  markdown = {
+    headings = headings,
+    horizontal_rules = presets.horizontal_rules.thin,
+  },
 })
 
 Snacks.toggle({
-  name = "Render Markdown",
-  get = render.get,
-  set = render.set,
+  name = "Markview",
+  get = function()
+    return require("markview.state").enabled()
+  end,
+  set = function(on)
+    -- The Enable/Disable commands do not update this flag, so `get` would otherwise stay true.
+    require("markview.state").enable(on)
+    vim.cmd(on and "Markview Enable" or "Markview Disable")
+  end,
 }):map("<leader>um")

@@ -13,7 +13,7 @@ local function overrides(C)
   local p = palette(C)
   local U, state, float = p.U, p.state, p.float
 
-  return {
+  local hl = {
     -- oil.nvim
     OilMtime = { fg = "#8383A9" },
     OilSize = { fg = "#87FF87" },
@@ -112,6 +112,12 @@ local function overrides(C)
     ["@comment.warning"] = { fg = C.yellow, bg = U.darken(C.yellow, 0.25, C.base), bold = true, italic = false },
     ["@comment.error"] = { fg = C.red, bg = U.darken(C.red, 0.25, C.base), bold = true, italic = false },
   }
+  -- markview.nvim headings: catppuccin's rainbow colors without the background block
+  local rainbow = { C.red, C.peach, C.yellow, C.green, C.sapphire, C.lavender }
+  for i, fg in ipairs(rainbow) do
+    hl["MarkviewPalette" .. i] = { fg = fg, bg = "NONE" }
+  end
+  return hl
 end
 
 return {
