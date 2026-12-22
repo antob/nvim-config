@@ -11,6 +11,7 @@ require("snacks").setup({
   picker = {
     enabled = true,
     ui_select = true,
+    sources = { files = { hidden = true }, smart = { hidden = true } },
     actions = {
       -- Grep inside the selected files, or all files in the filtered list.
       grep_selected = function(picker)
