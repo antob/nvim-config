@@ -9,11 +9,13 @@ and keeps a keymap layout close to LazyVim's.
 - Provided by Nix, not by `vim.pack`:
   - `blink.cmp` and `nvim-treesitter` with its parsers and queries
   - Language servers, formatters and linters (there is no Mason)
-  - Command line tools: `git`, `rg`, `fd`, `lazygit`
+  - Command line tools: `git`, `rg`, `fd`, `lazygit`, `deno` (markdown preview)
 - From each project's own dev shell, when needed:
   - `rust-analyzer`
   - For C64 work: `kickass`, `kickass_ls` and `x64`
 - Optional: `just`, for the `<leader>j` keys
+- Optional: `chromium`, for the markdown preview (`<leader>mo`). The window
+  class is `chrome-peek.localhost__-Default`.
 
 The Nix side is the `neovim` aspect in `nixos-config` (`modules/editors/neovim.nix`). It
 installs everything above except the dev shell tools and `just`, and bind mounts this
@@ -21,16 +23,16 @@ repo at `~/.config/nvim`.
 
 ## Layout
 
-| Path                   | Contents                                                     |
-| ---------------------- | ------------------------------------------------------------ |
-| `init.lua`             | Leader keys, plugin list, early setup                        |
-| `lua/config/`          | Options, colorscheme, snacks, statusline (loaded by `init.lua`) |
-| `lua/util/`            | Helpers: project root, `just` runner                         |
-| `plugin/`              | Plugin setup, keymaps and autocmds (loaded automatically)    |
-| `after/lsp/`           | Language server overrides on top of nvim-lspconfig           |
-| `after/ftplugin/`      | Settings per filetype                                        |
-| `syntax/`              | KickAssembler syntax                                         |
-| `nvim-pack-lock.json`  | Pinned plugin versions                                       |
+| Path                  | Contents                                                        |
+| --------------------- | --------------------------------------------------------------- |
+| `init.lua`            | Leader keys, plugin list, early setup                           |
+| `lua/config/`         | Options, colorscheme, snacks, statusline (loaded by `init.lua`) |
+| `lua/util/`           | Helpers: project root, `just` runner                            |
+| `plugin/`             | Plugin setup, keymaps and autocmds (loaded automatically)       |
+| `after/lsp/`          | Language server overrides on top of nvim-lspconfig              |
+| `after/ftplugin/`     | Settings per filetype                                           |
+| `syntax/`             | KickAssembler syntax                                            |
+| `nvim-pack-lock.json` | Pinned plugin versions                                          |
 
 ## Plugins
 
@@ -46,21 +48,21 @@ Missing plugins are installed on startup at the versions in `nvim-pack-lock.json
 Leader is `<Space>`. Pause after pressing it to see the available keys, or search them all
 with `<leader>sk`.
 
-| Key                           | Action                                    |
-| ----------------------------- | ----------------------------------------- |
-| `<leader><space>`             | Find files                                |
-| `<leader>/`                   | Search text                               |
-| `<leader>e` / `<leader>E`     | Explorer in the project root / cwd        |
-| `<leader>o` / `<leader>O`     | Open oil in the cwd / project root        |
-| `<leader>gg`                  | Lazygit                                   |
-| `<C-/>`                       | Terminal                                  |
-| `=`                           | Format (replaces the `=` operator)        |
-| `U`                           | Redo                                      |
-| `<leader>qs`                  | Restore the session for the cwd           |
-| `<leader>jb` / `jd` / `jr`    | Run `just` `build` / `debug` / `run`      |
-| `gd`, `grr`, `gri`, `grt`     | Definition, references, implementation, type |
-| `grn`, `gra`                  | Rename, code action                       |
-| `<leader>uf` / `<leader>ua`   | Toggle format on save / Copilot           |
+| Key                         | Action                                       |
+| --------------------------- | -------------------------------------------- |
+| `<leader><space>`           | Find files                                   |
+| `<leader>/`                 | Search text                                  |
+| `<leader>e` / `<leader>E`   | Explorer in the project root / cwd           |
+| `<leader>o` / `<leader>O`   | Open oil in the cwd / project root           |
+| `<leader>gg`                | Lazygit                                      |
+| `<C-/>`                     | Terminal                                     |
+| `=`                         | Format (replaces the `=` operator)           |
+| `U`                         | Redo                                         |
+| `<leader>qs`                | Restore the session for the cwd              |
+| `<leader>jb` / `jd` / `jr`  | Run `just` `build` / `debug` / `run`         |
+| `gd`, `grr`, `gri`, `grt`   | Definition, references, implementation, type |
+| `grn`, `gra`                | Rename, code action                          |
+| `<leader>uf` / `<leader>ua` | Toggle format on save / Copilot              |
 
 ## Assembly
 
