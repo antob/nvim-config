@@ -112,6 +112,10 @@ local function overrides(C)
     ["@comment.warning"] = { fg = C.yellow, bg = U.darken(C.yellow, 0.25, C.base), bold = true, italic = false },
     ["@comment.error"] = { fg = C.red, bg = U.darken(C.red, 0.25, C.base), bold = true, italic = false },
   }
+  -- markview.nvim code blocks: the default mantle disappears on the transparent background
+  local code_bg = p.U.darken(C.surface0, 0.5, C.mantle)
+  hl.MarkviewCode = { bg = code_bg }
+  hl.MarkviewCodeInfo = { bg = code_bg, fg = C.overlay1 }
   -- markview.nvim headings: catppuccin's rainbow colors without the background block
   local rainbow = { C.red, C.peach, C.yellow, C.green, C.sapphire, C.lavender }
   for i, fg in ipairs(rainbow) do
